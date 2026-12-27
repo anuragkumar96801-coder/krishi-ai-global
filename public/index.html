@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123d2b">
+<title>KRISHI AI – Global Agriculture</title>
+<style>
+:root {
+  --green: #123d2b;
+  --light: #eef6ef;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f5f8f5;
+  color: #17251c;
+  font-family: Arial, sans-serif;
+}
+header {
+  background: var(--green);
+  color: white;
+  padding: 20px 16px;
+}
+.wrap {
+  max-width: 960px;
+  margin: auto;
+  padding: 0 14px;
+}
+h1 { margin: 0; font-size: 26px; }
+header p { color: #d9eadc; }
+nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px 0;
+}
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 14px;
+  background: var(--green);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+nav button {
+  white-space: nowrap;
+  background: #dce9df;
+  color: var(--green);
+}
+nav button.active {
+  background: var(--green);
+  color: white;
+}
+.panel {
+  display: none;
+  background: white;
+  padding: 18px;
+  border-radius: 16px;
+  margin: 10px 0;
+}
+.panel.active { display: block; }
+h2 { color: var(--green); }
+label {
+  display: block;
+  font-weight: bold;
+  margin: 12px 0 5px;
+}
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd8ce;
+  border-radius: 9px;
+  font: inherit;
+}
+textarea { min-height: 95px; }
+.muted { color: #607064; font-size: 14px; }
+.result {
+  white-space: pre-wrap;
+  background: var(--light);
+  padding: 13px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 12px;
+}
+.tile {
+  background: var(--light);
+  padding: 15px;
+  border-radius: 12px;
+}
+.hidden { display: none; }
+footer {
+  text-align: center;
+  color: #657368;
+  padding: 22px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<h1>🌱 KRISHI AI</h1>
+<p>किसानों के लिए स्मार्ट कृषि सहायता</p>
+</div>
+</header>
+
+<div class="wrap">
+
+<nav>
+<button class="active" data-tab="home">होम</button>
+<button data-tab="doctor">Crop Doctor</button>
+<button data-tab="chat">AI सलाह</button>
+<button data-tab="mandi">मंडी भाव</button>
+<button data-tab="market">किसान मार्केट</button>
+<button data-tab="account">लॉगिन</button>
+</nav>
+
+<main>
+
+<section id="home" class="panel active">
+<h2>किसान की डिजिटल मदद</h2>
+<p>खेती से जुड़े सवाल पूछें और फसल की जानकारी पाएँ।</p>
+
+<div class="grid">
+<div class="tile">
+<b>📷 Crop Doctor</b>
+<p class="muted">फसल की फोटो से संभावित समस्या समझें।</p>
+</div>
+<div class="tile">
+<b>🤖 AI सलाह</b>
+<p class="muted">खेती के सवालों के जवाब।</p>
+</div>
+<div class="tile">
+<b>🌾 मंडी भाव</b>
+<p class="muted">मंडी भाव की जानकारी।</p>
+</div>
+<div class="tile">
+<b>🤝 किसान मार्केट</b>
+<p class="muted">खरीद-बिक्री की जानकारी।</p>
+</div>
+</div>
+</section>
+
+<section id="doctor" class="panel">
+<h2>📷 Crop Doctor</h2>
+<p class="muted">फसल की साफ फोटो चुनें।</p>
+
+<label>फसल की फोटो</label>
+<input id="cropPhoto" type="file" accept="image/*">
+
+<label>फसल का नाम और समस्या</label>
+<textarea id="cropNote" placeholder="जैसे गेहूँ के पत्ते पीले हो रहे हैं"></textarea>
+
+<button id="analyze">फोटो जाँचें</button>
+<div id="cropResult" class="result hidden"></div>
+</section>
+
+<section id="chat" class="panel">
+<h2>🤖 KRISHI AI से पूछें</h2>
+
+<label>अपना सवाल लिखें</label>
+<textarea id="question" placeholder="खेती से जुड़ा सवाल लिखें"></textarea>
+
+<button id="ask">जवाब पाएँ</button>
+<div id="chatResult" class="result hidden"></div>
+</section>
+
+<section id="mandi" class="panel">
+<h2>🌾 मंडी भाव</h2>
+<p>लाइव मंडी डेटा अभी कनेक्ट नहीं है।</p>
+<a href="https://agmarknet.gov.in/" target="_blank">
+सरकारी Agmarknet वेबसाइट खोलें
+</a>
+</section>
+
+<section id="market" class="panel">
+<h2>🤝 किसान मार्केट</h2>
+
+<label>पोस्ट का प्रकार</label>
+<select id="postType">
+<option>मुझे बेचना है</option>
+<option>मुझे खरीदना है</option>
+</select>
+
+<label>उत्पाद</label>
+<input id="product" placeholder="गेहूँ, चावल आदि">
+
+<label>मात्रा और स्थान</label>
+<input id="details" placeholder="20 क्विंटल, गुरुग्राम">
+
+<button id="postBtn">पोस्ट का नमूना देखें</button>
+<div id="marketResult" class="result hidden"></div>
+</section>
+
+<section id="account" class="panel">
+<h2>👤 किसान लॉगिन</h2>
+<p>लॉगिन सुविधा अभी सक्रिय नहीं है।</p>
+</section>
+
+</main>
+
+<footer>KRISHI AI • Global Agriculture Platform</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    button.classList.add("active");
+    $(button.dataset.tab).classList.add("active");
+  });
+});
+
+async function askServer(payload, target, button) {
+  target.classList.remove("hidden");
+  target.textContent = "कृपया प्रतीक्षा करें...";
+  button.disabled = true;
+
+  try {
+    const response = await fetch("/api/ask", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(payload)
+    });
+
+    const data = await response.json();
+    target.textContent = data.answer || data.error || "जवाब उपलब्ध नहीं है।";
+  } catch (error) {
+    target.textContent = "सर्वर से संपर्क नहीं हो पाया।";
+  } finally {
+    button.disabled = false;
+  }
+}
+
+$("ask").onclick = () => {
+  const question = $("question").value.trim();
+
+  if (!question) {
+    $("chatResult").textContent = "पहले सवाल लिखें।";
+    $("chatResult").classList.remove("hidden");
+    return;
+  }
+
+  askServer({question}, $("chatResult"), $("ask"));
+};
+
+$("analyze").onclick = () => {
+  const file = $("cropPhoto").files[0];
+
+  if (!file) {
+    $("cropResult").textContent = "पहले फोटो चुनें।";
+    $("cropResult").classList.remove("hidden");
+    return;
+  }
+
+  if (file.size > 7 * 1024 * 1024) {
+    $("cropResult").textContent = "7 MB से छोटी फोटो चुनें।";
+    $("cropResult").classList.remove("hidden");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    const imageBase64 = reader.result.split(",")[1];
+
+    askServer({
+      question: $("cropNote").value || "इस फसल की फोटो में संभावित समस्या बताइए।",
+      imageBase64,
+      mimeType: file.type || "image/jpeg"
+    }, $("cropResult"), $("analyze"));
+  };
+
+  reader.readAsDataURL(file);
+};
+
+$("postBtn").onclick = () => {
+  $("marketResult").classList.remove("hidden");
+  $("marketResult").textContent =
+    "डेमो पोस्ट: " + $("postType").value +
+    " — " + $("product").value +
+    " — " + $("details").value +
+    ". यह पोस्ट अभी सेव नहीं हुई है।";
+};
+</script>
+
+</body>
+</html>
